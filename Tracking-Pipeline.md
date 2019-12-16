@@ -2,7 +2,7 @@
 The main functionality of the system is described in a sub-package known as `tracking_pipeline`.
 This is broken up into four main files, which correspond to the four main steps of the pipeline.
 
-## Detect Mice
+## [Detect Mice](https://github.com/ubcbraincircuits/NaturalMouseTracker/wiki/Detection-and-Tracking-Process)
 The biggest portion of the pipeline. This does most of the work in regards to segmenting and tracking the mice.
 The output of the system is saved into two files: `processed.json` and `masks.json`. The `masks.json` file is not currently used, but could be implemented later for more advanced behaviour classification.
 
