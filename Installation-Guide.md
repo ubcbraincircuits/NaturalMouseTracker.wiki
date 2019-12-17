@@ -32,19 +32,21 @@ f)	Screw in the camera and LEDs to the mount with the M2/M2.5 bolts, then screw 
 ## Step 2: Software Setup
 a)	Clone [NaturalMouseTracker](https://github.com/ubcbraincircuits/NaturalMouseTracker) to the computer you plan to use for processing the videos (`git clone`). Additionally, clone the **RPi** branch of this repository to the Raspberry Pi you plan to use to record. You can clone the entire repo, but it will take more space than necessary. To clone just the **RPi** branch, `git clone <NaturalMouseTracker> --branch RPI--single-branch`
 
-b)	Follow the instructions in https://github.com/AlexeyAB/darknet ‘s README for installing darknet. If using CUDA >= 10.1, edit the .vcxproj files in build/darknet with a text editor to replace 10.0 with 10.x (x being the version number) – this is necessary or the system will not compile.
+b)      As noted in the [Recording](https://github.com/ubcbraincircuits/NaturalMouseTracker/wiki/Recording) section of the wiki, the picamera library used for the recording is currently broken. Please remove the default installation and install the following [fork](https://github.com/Judge24601/picamera) by running the setup script - `sudo python3 setup.py install`.
 
-c)	Download the conda environment for your OS here: https://github.com/AlexEMG/DeepLabCut/tree/master/conda-environments
+c)	Follow the instructions in https://github.com/AlexeyAB/darknet ‘s README for installing darknet. If using CUDA >= 10.1, edit the .vcxproj files in build/darknet with a text editor to replace 10.0 with 10.x (x being the version number) – this is necessary or the system will not compile.
 
-d)	Create a new conda environment based on the file downloaded
+d)	Download the conda environment for your OS here: https://github.com/AlexEMG/DeepLabCut/tree/master/conda-environments
+
+e)	Create a new conda environment based on the file downloaded
 
    i. 	$ conda env create -f dlc-ubuntu-GPU.yaml (replace dlc-ubuntu-GPU.yaml with your OS specific .yaml file)
 
    ii.	To enter the environment: $ source activate dlc-ubuntu-GPU.yaml (If on windows omit ‘source’)
 
-e)	Run the command python setup.py install
+f)	Run the command python setup.py install
 
-f)	If using black mice, you can use the pretrained weights in the repository. Move yolo-obj_best.weights into the folder as well. Otherwise, you will need to train your own network. Follow the instructions in https://github.com/AlexeyAB/darknet to do so. Ensure you prepare 2000+ good quality images – I recommend including non-mouse objects of a similar size and shape to your mice in the dataset. Otherwise, the network can rely too heavily on contrast.
+g)	If using black mice, you can use the pretrained weights in the repository. Move yolo-obj_best.weights into the folder as well. Otherwise, you will need to train your own network. Follow the instructions in https://github.com/AlexeyAB/darknet to do so. Ensure you prepare 2000+ good quality images – I recommend including non-mouse objects of a similar size and shape to your mice in the dataset. Otherwise, the network can rely too heavily on contrast.
 
 ## Step 3: Running the System
 
