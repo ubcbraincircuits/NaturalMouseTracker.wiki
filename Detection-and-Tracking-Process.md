@@ -17,3 +17,11 @@ Referencing [Extending IOU Based Multi-Object Tracking by Visual Information](ht
 ### Partial Lost Trackers
 When the tracks of mice disappear, it is not necessarily true that they cannot be re-identified when they return. In fact, if only one mouse's track disappears (unless it is by the specified **entrance area**), they can be identified at any point once they return. If two mice disappear, as long as they are not close by, they can potentially be re-identified upon return. Of course, the longer they are untracked for, the more likely that they will have moved into each others' old positions. To prevent this, we start up a counter for each mouse while they are partially lost, and remove them when the counter passes a defined threshold.
 
+## RFID Validation
+When mice walk over the RFID readers, the information is encoded as in [Recording Process](https://github.com/ubcbraincircuits/NaturalMouseTracker/wiki/Recording). We read this information with OpenCV and perform one of the following actions.
+### Validation
+If a mouse walks over a reader and is confirmed as its own tag, then we simply update the **validation point** of each mouse.
+### Assigning Track
+When a dummy mouse walks over a reader and is confirmed as a currently lost mouse, then we assign this mouse the new tag and propagate the track of the dummy mouse onto the new tag.
+### Identity Swap
+
