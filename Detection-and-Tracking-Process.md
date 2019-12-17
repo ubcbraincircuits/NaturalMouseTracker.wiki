@@ -11,7 +11,6 @@ The most reliable method of continuing tracks is to calculate the intersection o
 We assume that mice follow Newtonian physics generally. That is, they tend to either stay in motion or at rest, and when they are in motion they tend to be in motion in the same direction. In this manner, we determine the new velocity for each track if we assign the detection, and compare it to the old velocity of the track. The **normalized delta** of the velocity is subtracted from the IOU, ensuring that tracks are assigned in a more robust fashion.
 
 ## Error Handling
-
 ### Visual Tracking
 Referencing [Extending IOU Based Multi-Object Tracking by Visual Information](http://elvera.nue.tu-berlin.de/files/1547Bochinski2018.pdf), we determined a method for continuing tracks of mice where the detections have disappeared, by using a Visual Tracker (such as CSRT) to join gaps. The trackers are limited in both range and time, allowing them to track mice through occlusions without producing false positives.
 
