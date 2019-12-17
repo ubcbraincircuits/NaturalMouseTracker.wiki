@@ -15,3 +15,5 @@ We assume that mice follow Newtonian physics generally. That is, they tend to ei
 Referencing [Extending IOU Based Multi-Object Tracking by Visual Information](http://elvera.nue.tu-berlin.de/files/1547Bochinski2018.pdf), we determined a method for continuing tracks of mice where the detections have disappeared, by using a Visual Tracker (such as CSRT) to join gaps. The trackers are limited in both range and time, allowing them to track mice through occlusions without producing false positives.
 
 ### Partial Lost Trackers
+When the tracks of mice disappear, it is not necessarily true that they cannot be re-identified when they return. In fact, if only one mouse's track disappears (unless it is by the specified **entrance area**), they can be identified at any point once they return. If two mice disappear, as long as they are not close by, they can potentially be re-identified upon return. Of course, the longer they are untracked for, the more likely that they will have moved into each others' old positions. To prevent this, we start up a counter for each mouse while they are partially lost, and remove them when the counter passes a defined threshold.
+
