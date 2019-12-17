@@ -84,7 +84,8 @@ g)	Run python run.py (on your computer NOT the pi), and enter the tags for your 
 
 h)	Return later to find your SQL database full of the data needed, along with corresponding CSV files!
 
-OPTIONAL: [Assigning USB IDs] (https://github.com/ubcbraincircuits/NaturalMouseTracker/wiki/USB-Static-Setup)
+OPTIONAL: [Assigning USB IDs](https://github.com/ubcbraincircuits/NaturalMouseTracker/wiki/USB-Static-Setup)
+
 Helpful links:
  (Scheduling) Cron/Crontab: https://www.raspberrypi.org/documentation/linux/usage/cron.md
 
