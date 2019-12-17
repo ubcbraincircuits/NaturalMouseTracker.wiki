@@ -24,4 +24,12 @@ If a mouse walks over a reader and is confirmed as its own tag, then we simply u
 ### Assigning Track
 When a dummy mouse walks over a reader and is confirmed as a currently lost mouse, then we assign this mouse the new tag and propagate the track of the dummy mouse onto the new tag.
 ### Identity Swap
+![Pre-Identity Swap](https://github.com/ubcbraincircuits/NaturalMouseTracker/blob/master/SwapHandling-Page-1.png)
 
+In the case where two mice come near to each other, then come apart, then come together again, we have two potential error regions. If a mouse walks over a reader and is determined to be a tag other than its current reference, then we can determine the accurate track up until the most recent occlusion, and switch those tracks over. The earliest occlusions that come after the last RFID validation mark the end of the tracks we can be certain of, and those sections stay on the original tags. All of the track in the middle must be lost, as it cannot be determined.
+
+![Post Identity Swap](https://github.com/ubcbraincircuits/NaturalMouseTracker/blob/master/SwapHandling-Page-2.png)
+
+### Dummy Swap
+
+In the case of an identity swap, but one of the mice is a dummy tag, then the swap works mostly the same, but the dummy information must be lost, as none of it can be confirmed.
