@@ -5,6 +5,9 @@ To localize the mice, we use a system known as You Only Look Once, developed by 
 YOLO, as it shall henceforth be called, is essentially a **bounding-box regressor**. We use this to obtain accurate localizations of the up to four mice within the frame, returned as a tuple of center location, width, and height. We can use this to continue tracks with a greedy approach, using Intersection Over Union as our main tracking information.
 
 ### IOU
-The most reliable method of continuing tracks is to calculate the intersection of each bounding box with the previous bounding box, and divide it by the union of the two bounding boxes.
+The most reliable method of continuing tracks is to calculate the intersection of each bounding box with the previous bounding box, and divide it by the union of the two bounding boxes. This provides us with an accurate likelihood that the new detection corresponds to the previous detection, but it does not provide enough information to handle all cases.
+
+## Velocity
+We assume that mice follow Newtonian physics generally. That is, they tend to either stay in motion or at rest, and when they are in motion they tend to be in motion in the same direction. In this manner, we determine the new velocity for each track if we assign the detection, and compare it to the old velocity of the track. The **normalized delta** of the velocity is subtracted from the IOU, ensuring that tracks are assigned in a more robust fashion.
 
 [Extending IOU Based Multi-Object Tracking by Visual Information](http://elvera.nue.tu-berlin.de/files/1547Bochinski2018.pdf)
