@@ -3,6 +3,8 @@
 This step is optional as it is slightly more difficult and there may be some variance depending on the hardware used.
 In step ‘3C' of the Installation Guide, it is explained that the user must manually confirm the reader map and the location of the corresponding readers before starting as they may change if they are unplugged. In order to make sure the readers and reader map always map to each other correctly, one can assign static USB names. If the following steps are completed the user need not worry about checking the reader map in the future , so long as it is done correctly.
 
+
+
 Start with all readers unplugged.
 
 1)	Plug first reader in and run command $ udevadm info --name=/dev/tty/USB0
