@@ -74,7 +74,15 @@ ix.	This will mount your external hard drive on the Pi automatically upon connec
 
 x.	For any problems, check https://www.raspberrypi.org/documentation/configuration/external-storage.md.
 	
-c)	**(RPi)** Do a test run of the program with a sample RFID tag. First, run `sudo python3 record.py`. Hover the tag over the 4 readers in sequence, and note this sequence. Use Ctrl-C to terminate, check the output and adjust the reader enumeration in `record.py` lines 39-42 so that it matches the actual sequence. This must be done each time the USBs are unplugged, but not as long as they remain plugged in.
+c)	**(RPi)** Do a test run of the program with a sample RFID tag. First, run `sudo python3 record.py`. Hover the tag over the 4 readers in sequence, and note this sequence. Use Ctrl-C to terminate, check the output and adjust the reader enumeration in `record.py` lines 66-69 so that it matches the actual sequence. This must be done each time the USBs are unplugged, but not as long as they remain plugged in.
+``` 
+thread0 = Thread(target=self.scan, daemon= True, args=(self.reader0 ,0 # CHANGE THESE NUMBERS TO MATCH THE SEQUENCE,))
+thread1 = Thread(target=self.scan, daemon= True, args=(self.reader1, 1 # THIS ONE TOO,))
+thread2 = Thread(target=self.scan, daemon= True, args=(self.reader2, 2 # YEP THIS ONE TOO,))
+thread3 = Thread(target=self.scan, daemon= True, args=(self.reader3, 3 # AND THIS ONE,)) 
+```
+For example, if you want the order to be topLeft at 0, topRight at 1, bottomLeft at, and bottomRight at 3,
+run your tag over the readers in that order, and note the output you get. If the output does not match your desired order, change the numbers as in the above code to until they do match.
 NOTE: If you have gone the route of static usb names, in lines 39-42 you should replace ‘dev/tty/USB0’ with ‘BottomR’ or whatever your chosen symlink was. Do this for all readers.
 
 d)	**(RPi)** Put the mice in the cage, along with food and water. Place the lid with the camera mount on top.
