@@ -58,17 +58,17 @@ i.	`sudo apt-get update`
 
 ii.	`sudo lsblk -o UUID,NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL,MODEL` (note the location, UUID, and FSTYPE of your HDD)
 
-iii.	(if FSTYPE is EXFAT) `sudo apt-get install exfat-fuse`
+iii.	(if FSTYPE is EXFAT) `sudo apt-get install exfat-fuse` (Enable read/write to exFAT drives)
 
-iv.	(if FSTYPE is NTFS) `sudo apt-get install ntfs-3g` Enable read/write to NTFS drives
+iv.	(if FSTYPE is NTFS) `sudo apt-get install ntfs-3g` (Enable read/write to NTFS drives)
 
-v.	`sudo mkdir /mnt/frameData`
+v.	`sudo mkdir /mnt/frameData` (Create mounting point)
 
 vi.	`sudo nano /etc/fstab`
 
 vii.	Add the following line: UUID=\<UUID\> /mnt/frameData \<FSTYPE\> defaults,auto,umask=000,users,rw,nofail 0 0
 
-viii.	Exit nano and sudo reboot
+viii.	Exit nano (Ctrl-X) and `sudo reboot`
 
 ix.	This will mount your external hard drive on the Pi automatically upon connection.
 
