@@ -6,3 +6,8 @@ The basic principle is simple - recording the wide-angle video of the cage and s
 
 ## MMAL Pipeline
 We use Pillow to modify the buffers received from the picamera library, writing a series of pixels to the top left corner that encode for information on RFID pickups. The color of the pixels is set to 0, 85, 170, or 255 depending on the mouse and reader the RFID pickup occurs on. An important note is that the picamera library currently has a bug involving this feature. A fixed version is available at https://github.com/Judge24601/picamera - note that this version does not support the `capture_continuous` functionality. Please remove the default `picamera` installation and install this version through the setup script.
+
+## To swap Picamera librarys
+1. Remove current picamera version with $ pip uninstall picamera
+2. Clone rollback version $ git clone https://github.com/Judge24601/picamera
+3. Run the setup script $ python setup.py install
