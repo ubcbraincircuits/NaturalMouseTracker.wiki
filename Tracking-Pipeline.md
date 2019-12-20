@@ -1,4 +1,4 @@
-# Tracking Pipeline.
+# Tracking Pipeline
 The main functionality of the system is described in a sub-package known as `tracking_pipeline`.
 This is broken up into four main files, which correspond to the four main steps of the pipeline.
 
@@ -14,3 +14,6 @@ This pipeline is essentially a series of bindings for the trained DeepLabCut net
 
 ## Classify Behaviours
 The conclusion of the pipeline. Using the output of the `processed_ht.json`, the behaviours of the mice are estimated and classified into a few discrete sections. These behaviours and additional information regarding them, such as the other mice involved, and the location of the specified behaviour, are saved in a local SQL database. All other mouse information, such as localization and poses, is saved as well, referenced within the SQL database.
+
+## Automation
+All of these steps are collated and collectively run with the included automation script. The automation script will parse through any folder for possible tracking folders, and process all folders as efficiently as possible with a threaded setup. The automation script is best run when you do not intend to use the computer for some time: the processing is intensive and will still take a good deal of time to process multiple days of footage.
