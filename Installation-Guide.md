@@ -83,6 +83,7 @@ thread3 = Thread(target=self.scan, daemon= True, args=(self.reader3, 3 # AND THI
 ```
 For example, if you want the order to be topLeft at 0, topRight at 1, bottomLeft at, and bottomRight at 3,
 run your tag over the readers in that order, and note the output you get. If the output does not match your desired order, change the numbers as in the above code to until they do match.
+
 NOTE: If you have gone the route of static usb names, in lines 39-42 you should replace ‘dev/tty/USB0’ with ‘BottomR’ or whatever your chosen symlink was. Do this for all readers.
 
 d)	**(RPi)** Put the mice in the cage, along with food and water. Place the lid with the camera mount on top.
