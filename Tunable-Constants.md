@@ -13,5 +13,11 @@ There are a number of constants that may need to be tweaked in order to allow Na
 * `kVelocityDiff`: The weighting of the velocity difference in comparison to the IOU.
 
 ## Head Tail Label
-* `likelihood_thresh`: The threshold of certainty for points returned from DeepLabCut to be used
+* `likelihood_thresh`: The threshold of certainty for points returned from DeepLabCut to be used.
+
+## Classify Behaviours
+* `group_radius`: The radius within which mice are considered to be 'in a group'.
+* `social_radius`: The radius within which mice are considered to be possibly interacting. 
+* `velocity_thresh`: Threshold above which mice are considered to be moving.
+
 
