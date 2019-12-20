@@ -33,3 +33,8 @@ In the case where two mice come near to each other, then come apart, then come t
 ### Dummy Swap
 
 In the case of an identity swap, but one of the mice is a dummy tag, then the swap works mostly the same, but the dummy information must be lost, as none of it can be confirmed.
+
+## Saving and Conclusion
+
+Once the system has reached the end of a video, all the information in each `MouseTracker` object is saved to a JSON file for later processing.
+
