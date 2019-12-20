@@ -30,42 +30,43 @@ e)	Either paint the exterior of the cage with nonhazardous white paint, or tape 
 f)	Screw in the camera and LEDs to the mount with the M2/M2.5 bolts, then screw the mount to the lid in the center of the cage.
 
 ## Step 2: Software Setup
-a)	Clone [NaturalMouseTracker](https://github.com/ubcbraincircuits/NaturalMouseTracker) to the computer you plan to use for processing the videos (`git clone`). Additionally, clone the **RPi** branch of this repository to the Raspberry Pi you plan to use to record. You can clone the entire repo, but it will take more space than necessary. To clone just the **RPi** branch, `git clone <NaturalMouseTracker> --branch RPI--single-branch`
+a)	Clone [NaturalMouseTracker](https://github.com/ubcbraincircuits/NaturalMouseTracker) to the computer you plan to use for processing the videos (`git clone`). Choose a directory you can easily remember. Additionally, clone the **RPi** branch of this repository to the Raspberry Pi you plan to use to record. You can clone the entire repo, but it will take more space than necessary. To clone just the **RPi** branch, `git clone <NaturalMouseTracker> --branch RPI--single-branch`. Note the path it is cloned to.
 
-b)      As noted in the [Recording](https://github.com/ubcbraincircuits/NaturalMouseTracker/wiki/Recording) section of the wiki, the picamera library used for the recording is currently broken. Please remove the default installation and install the following [fork](https://github.com/Judge24601/picamera) by running the setup script - `sudo python3 setup.py install`.
+b)      **(RPI)** As noted in the [Recording](https://github.com/ubcbraincircuits/NaturalMouseTracker/wiki/Recording) section of the wiki, the picamera library used for the recording is currently broken. Please remove the default installation (`sudo pip3 uninstall picamera`) and install the following [fork](https://github.com/Judge24601/picamera) by running the setup script - `sudo python3 setup.py install`.
 
-c)	Follow the instructions in https://github.com/AlexeyAB/darknet ‘s README for installing darknet. If using CUDA >= 10.1, edit the .vcxproj files in build/darknet with a text editor to replace 10.0 with 10.x (x being the version number) – this is necessary or the system will not compile.
+c)	**(Desktop)** Follow the instructions in https://github.com/AlexeyAB/darknet ‘s README for installing darknet. If using CUDA >= 10.1, edit the .vcxproj files in build/darknet with a text editor to replace 10.0 with 10.x (x being the version number) – this is necessary or the system will not compile.
 
-d)	Download the conda environment for your OS here: https://github.com/AlexEMG/DeepLabCut/tree/master/conda-environments
+d)	**(Desktop)** Download the conda environment for your OS here: https://github.com/AlexEMG/DeepLabCut/tree/master/conda-environments
 
-e)	Create a new conda environment based on the file downloaded
+e)	**(Desktop)** Create a new conda environment based on the file downloaded
 
    i. 	$ conda env create -f dlc-ubuntu-GPU.yaml (replace dlc-ubuntu-GPU.yaml with your OS specific .yaml file)
 
    ii.	To enter the environment: $ source activate dlc-ubuntu-GPU.yaml (If on windows omit ‘source’)
 
-f)	Run the command python setup.py install
+f)	**(Desktop)** Run the command python setup.py install
 
-g)	If using black mice, you can use the pretrained weights in the repository. Move yolo-obj_best.weights into the folder as well. Otherwise, you will need to train your own network. Follow the instructions in https://github.com/AlexeyAB/darknet to do so. Ensure you prepare 2000+ good quality images – I recommend including non-mouse objects of a similar size and shape to your mice in the dataset. Otherwise, the network can rely too heavily on contrast.
+g)	**(Desktop)** If using black mice, you can use the pretrained weights in the repository. Move yolo-obj_best.weights into the folder as well. Otherwise, you will need to train your own network. Follow the instructions in https://github.com/AlexeyAB/darknet to do so. Ensure you prepare 2000+ good quality images – I recommend including non-mouse objects of a similar size and shape to your mice in the dataset. Otherwise, the network can rely too heavily on contrast.
 
 ## Step 3: Running the System
 
-a)	Before plugging in all your USB cables, ensure that you have set up SSH on your Pi – running the system headless will achieve a better framerate.
+a)	**(RPi)** Before plugging in all your USB cables, ensure that you have set up SSH on your Pi – running the system headless will achieve a better framerate.
 
-b)	Plug in your external hard drive, and run the following commands:
+b)	**(RPi)** Plug in your external hard drive, and run the following commands:
 
-i.	sudo apt-get update
+i.	`sudo apt-get update`
 
-ii.	sudo lsblk -o UUID,NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL,MODEL (note the location, UUID, and FSTYPE of your HDD)
+ii.	`sudo lsblk -o UUID,NAME,FSTYPE,SIZE,MOUNTPOINT,LABEL,MODEL` (note the location, UUID, and FSTYPE of your HDD)
 
-iii.	(if FSTYPE is EXFAT) sudo apt-get install exfat-fuse
+iii.	(if FSTYPE is EXFAT) `sudo apt-get install exfat-fuse`
 
-iv.	(if FSTYPE is NTFS) sudo apt-get install ntfs-3g
+iv.	(if FSTYPE is NTFS) `sudo apt-get install ntfs-3g` Enable read/write to NTFS drives
 
-v.	sudo mkdir /mnt/frameData
+v.	`sudo mkdir /mnt/frameData`
 
-vi.	sudo nano /etc/fstab
-vii.	Add the following line: UUID=<UUID> /mnt/frameData <FSTYPE> defaults,auto,umask=000,users,rw,nofail 0 0
+vi.	`sudo nano /etc/fstab`
+
+vii.	Add the following line: UUID=\<UUID\> /mnt/frameData \<FSTYPE\> defaults,auto,umask=000,users,rw,nofail 0 0
 
 viii.	Exit nano and sudo reboot
 
@@ -73,16 +74,16 @@ ix.	This will mount your external hard drive on the Pi automatically upon connec
 
 x.	For any problems, check https://www.raspberrypi.org/documentation/configuration/external-storage.md.
 	
-c)	Do a test run of the program with a sample RFID tag. Hover the tag over the 4 readers in sequence, and note this sequence. Check the output and adjust the reader enumeration in Record.py lines 39-42 so that it matches the actual sequence. This must be done each time the USBs are unplugged, but not as long as they remain plugged in.
+c)	**(RPi)** Do a test run of the program with a sample RFID tag. First, run `sudo python3 record.py`. Hover the tag over the 4 readers in sequence, and note this sequence. Use Ctrl-C to terminate, check the output and adjust the reader enumeration in `record.py` lines 39-42 so that it matches the actual sequence. This must be done each time the USBs are unplugged, but not as long as they remain plugged in.
 NOTE: If you have gone the route of static usb names, in lines 39-42 you should replace ‘dev/tty/USB0’ with ‘BottomR’ or whatever your chosen symlink was. Do this for all readers.
 
-d)	Put the mice in the cage, along with food and water. Place the lid with the camera mount on top.
+d)	**(RPi)** Put the mice in the cage, along with food and water. Place the lid with the camera mount on top.
 
-e)	Through ssh, run python Record.py – let the system run for as long as you want to collect data for. When done, use Ctrl-C to stop the program.
+e)	**(RPi)** When starting your 24/7 monitoring, run `sudo crontab -e`. Edit the crontab to include the following line: `*/15 * * * * /usr/bin/python3 <path_to_installation>/record.py`. This will run the recording script every 15 minutes.
 
-f)	Remove your external hard drive and connect it to your computer.
+f)	**(RPi)** After finishing your recording, edit the crontab again (`sudo crontab -e`) and place a `#` in front of the previous command. Remove your external hard drive and connect it to your computer.
 
-g)	Run python run.py (on your computer NOT the pi), and enter the tags for your mice.
+g)	**(Desktop)** Run `python run.py` and follow the prompts.
 
 h)	Return later to find your SQL database full of the data needed, along with corresponding CSV files!
 
